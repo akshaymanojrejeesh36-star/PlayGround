@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07151c" />
+  <title>Boundary Legends — Cricket Showdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Boundary Legends home"><span class="brand-mark">BL<span>•</span></span><span class="brand-name">BOUNDARY<span>LEGENDS</span></span></a>
+      <div class="series-pill"><span class="live-dot"></span> LEGENDS SHOWDOWN <i>·</i> MATCH 01</div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">♫</button>
+    </header>
+
+    <section class="match-heading">
+      <div class="eyebrow"><span class="eyebrow-line"></span> INDIA · THE NIGHT OF CHAMPIONS <span class="eyebrow-line"></span></div>
+      <h1>ONE OVER. <em>ALL GLORY.</em></h1>
+      <p>Dhoni at the crease. Bumrah with the ball. Your call.</p>
+    </section>
+
+    <section class="scoreboard" aria-label="Live match score">
+      <div class="team-chip"><span class="team-flag">✦</span><span>INDIA</span><small>LEGENDS XI</small></div>
+      <div class="score-core">
+        <div class="score-total"><span id="runs">0</span><span class="slash">/</span><span id="wickets">0</span></div>
+        <div class="score-meta"><span id="overs">0.0</span> OVERS <span class="meta-divider">·</span> <span id="target-label">TARGET 20</span></div>
+      </div>
+      <div class="innings-badge"><span class="inning-icon">◉</span><span id="innings-label">1ST INNINGS</span><small id="ball-count">BALL 1 OF 6</small></div>
+    </section>
+
+    <section class="match-layout">
+      <div class="stadium-card">
+        <div class="scene-topline"><span><i class="live-dot"></i> LIVE FROM THE OVAL</span><span id="weather">NIGHT MATCH <b>·</b> 24°</span></div>
+        <div class="scene-wrap">
+          <canvas id="stadium" aria-label="Animated cricket match scene"></canvas>
+          <div class="scene-vignette"></div>
+          <div class="scene-caption"><span class="caption-tag" id="phase-tag">THE CREASE</span><span id="scene-caption">The crowd holds its breath.</span></div>
+          <div class="delivery-flash" id="delivery-flash"></div>
+        </div>
+        <div class="player-strip">
+          <div class="player-card batter-card"><div class="player-avatar dhoni-avatar"><span>MS</span></div><div class="player-info"><small>AT THE CREASE</small><strong>MS DHONI</strong><span>RIGHT-HAND BATSMAN</span></div><span class="player-rating">98<small>OVR</small></span></div>
+          <div class="versus">VS</div>
+          <div class="player-card bowler-card"><div class="player-avatar bumrah-avatar"><span>JB</span></div><div class="player-info"><small>WITH THE BALL</small><strong>JASPRIT BUMRAH</strong><span>FAST BOWLER</span></div><span class="player-rating">97<small>OVR</small></span></div>
+        </div>
+      </div>
+
+      <aside class="control-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">YOUR PLAYBOOK</span><h2>Take control</h2></div><span class="controller-icon">⌘</span></div>
+        <div class="mode-switch" role="tablist" aria-label="Choose your role">
+          <button class="mode-tab active" id="batting-tab" role="tab" aria-selected="true"><span class="tab-icon">↗</span> BATTING</button>
+          <button class="mode-tab" id="bowling-tab" role="tab" aria-selected="false"><span class="tab-icon">⌁</span> BOWLING</button>
+        </div>
+        <div class="mode-copy"><span class="mode-dot"></span><span id="mode-description">Read the line. Pick your shot. Make it count.</span></div>
+        <div id="batting-controls" class="controls-section">
+          <div class="control-label"><span>01 / CHOOSE YOUR SHOT</span><span class="hint">PICK A STYLE</span></div>
+          <div class="shot-grid">
+            <button class="shot-button selected" data-shot="helicopter"><span class="shot-glyph">⟳</span><span class="shot-name">HELICOPTER</span><span class="shot-note">SIGNATURE FINISH</span></button>
+            <button class="shot-button" data-shot="drive"><span class="shot-glyph">↗</span><span class="shot-name">FRONT-FOOT</span><span class="shot-note">CLASSIC DRIVE</span></button>
+            <button class="shot-button" data-shot="punch"><span class="shot-glyph">⇢</span><span class="shot-name">BACK-FOOT</span><span class="shot-note">QUICK PUNCH</span></button>
+          </div>
+          <div class="control-label style-label"><span>02 / SET YOUR INTENT</span><span class="hint">RISK VS REWARD</span></div>
+          <div class="intent-row">
+            <button class="intent-button selected" data-intent="stroke"><span>◉</span><span><b>STROKE PLAY</b><small>Find the gaps</small></span></button>
+            <button class="intent-button" data-intent="loft"><span>⌁</span><span><b>LOFT PLAY</b><small>Clear the rope</small></span></button>
+          </div>
+          <button class="action-button" id="play-shot"><span class="action-main">PLAY THE SHOT</span><span class="action-sub">SPACE</span><span class="action-arrow">↗</span></button>
+          <p class="timing-tip"><span>✦</span> Tap as the ball reaches the crease for your best timing.</p>
+        </div>
+
+        <div id="bowling-controls" class="controls-section hidden">
+          <div class="control-label"><span>01 / SET YOUR DELIVERY</span><span class="hint">MAKE IT COUNT</span></div>
+          <div class="bowl-type-row">
+            <button class="bowl-type selected" data-bowl="pace"><span class="bowl-icon">➤</span><span><b>EXPRESS PACE</b><small>Raw speed · 145 km/h</small></span></button>
+            <button class="bowl-type" data-bowl="spin"><span class="bowl-icon">⟳</span><span><b>LEG SPIN</b><small>Flight & turn · 92 km/h</small></span></button>
+          </div>
+          <div class="control-label speed-label"><span>02 / DELIVERY SPEED</span><span class="speed-readout"><b id="speed-value">145</b> <small>KM/H</small></span></div>
+          <div class="speed-controls"><button id="speed-down" aria-label="Decrease speed">−</button><input id="speed-range" type="range" min="115" max="155" value="145" aria-label="Bowling speed"><button id="speed-up" aria-label="Increase speed">+</button></div>
+          <div class="speed-scale"><span>CONTROL</span><span>MAXIMUM HEAT</span></div>
+          <div class="line-row"><span>YOUR PLAN</span><span class="line-pills"><button class="line-pill active" data-line="yorker">YORKER</button><button class="line-pill" data-line="good">GOOD LENGTH</button><button class="line-pill" data-line="bouncer">BOUNCER</button></span></div>
+          <button class="action-button bowl-action" id="deliver-ball"><span class="action-main">BOWL THE BALL</span><span class="action-sub">SPACE</span><span class="action-arrow">↗</span></button>
+          <p class="timing-tip"><span>✦</span> Change pace, add spin and outthink the batter.</p>
+        </div>
+
+        <div class="result-banner" id="result-banner" aria-live="polite"><span class="result-mark">✦</span><span id="result-text">Ready when you are, Captain.</span><span class="result-count" id="result-count">6 BALLS</span></div>
+      </aside>
+    </section>
+
+    <footer class="bottom-bar"><span>BOUNDARY LEGENDS <b>·</b> THE GAME IS YOURS</span><span>PLAY WITH <b>♥</b> · BUILT FOR THE LOVE OF CRICKET</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
